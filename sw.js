@@ -2,6 +2,7 @@
 const scope=self.registration.scope;
 const cacheName='hyrule-recipes-76081410ba62';
 const home=new URL('index.html',scope).href, tears=new URL('totk.html',scope).href;
+const tearsUrl=self.location.hostname.endsWith('.pages.dev')?new URL('totk',scope).href:tears;
 async function storeResponse(cache,key,r){
   if(!r.ok||r.type==='opaque')return;
   // A redirected response cannot be used to fulfill an offline navigation.
@@ -10,7 +11,7 @@ async function storeResponse(cache,key,r){
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const cache=await caches.open(cacheName);
-  await Promise.all([[home,scope],[tears,tears]].map(async ([key,url])=>{
+  await Promise.all([[home,scope],[tears,tearsUrl]].map(async ([key,url])=>{
     const r=await fetch(url,{cache:'reload'});
     if(!r.ok)throw Error('Page not available');
     await storeResponse(cache,key,r);
@@ -26,11 +27,12 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 self.addEventListener('fetch',e=>{
   const req=e.request;
   if(req.method!=='GET'||!req.url.startsWith(scope))return;
-  const path=req.url.slice(scope.length).split('?')[0];
+  const path=req.url.slice(scope.length).split(/[?#]/,1)[0];
   const key=path===''||path==='index.html'?home:path==='totk'||path==='totk.html'?tears:null;
   if(req.mode==='navigate'&&key){
     const cache=caches.open(cacheName);
-    const fresh=fetch(req).then(async r=>{
+    // Follow the canonical page URL directly, also when a tab adds #cat or #mix.
+    const fresh=fetch(key===home?scope:tearsUrl,{cache:'no-cache'}).then(async r=>{
       if(!r.ok)throw Error('Unavailable');
       await storeResponse(await cache,key,r);
       return r;

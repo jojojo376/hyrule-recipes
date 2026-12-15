@@ -96,7 +96,7 @@ function cook(a){
   const amt=fail||key===sys.FCA?2:sell(a),raw=rawValue(a);
   const hp=sum(a,k=>tagged(k,'CookEnemy')?0:mat[k].hp);
   const out={icon,key,name:byIcon[icon].name,amt,raw,gain:amt-raw,ing:a,fail,monster,conflict:effects.length>1,
-    effect:e,crit:0,variants:[],normal:null};
+    effect:fail?'':e,crit:0,variants:[],normal:null};
   if(fail){
     out.normal={hearts:(key===ROCK?sys.SFALR:Math.max(sys.FALR,hp*sys.FALRMR))/4,e:'',t:0,p:0};
     return out;
@@ -248,7 +248,9 @@ function update(){
   const first=arr[0],isCrit=mode==='大成功',ve=results(first,isCrit);
   let hint='',mark=0;
   if(partner)hint='每锅固定加 1 份'+names[partner]+'。第 5 份主料会超出五格上限，表中不计算这一档。'+(first.monster?'怪物精华的随机结果请点开各行查看。':'');
-  else if(first.fail)hint=pair?'单独放入这种材料会得到'+first.name+'。选择“搭配试算”可查看加 1 份'+names[pair]+'后的结果。':'这类材料单独下锅只会做出'+first.name+'，直接卖掉更合算。';
+  else if(first.fail)hint=pair?'单独放入这种材料会得到'+first.name+'。选择“搭配试算”可查看加 1 份'+names[pair]+'后的结果。':
+    first.gain===0?'放 1 份做成'+first.name+'和直接卖原料都值 '+first.amt+' 卢比。放 2～5 份合煮，成品也只卖 '+first.amt+' 卢比。':
+    '这类材料单独下锅只会做出'+first.name+'，直接卖掉更合算。';
   else if(m.effect==='LifeMaxUp')hint='一份就能回满红心。多放只增加黄心，红心和黄心合计最多 30 颗。';
   else if(m.effect==='ExGutsMaxUp')hint='一份就能回满精力。额外的黄色精力与回复的红心分开计算。';
   else if(ve[0].t&&!isCrit){

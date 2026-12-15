@@ -1,44 +1,53 @@
-// Cache only this project. The recipe data and calculator are inside the page.
-const scope = self.registration.scope;
-const cacheName = 'hyrule-recipes-v1';
-const home = new URL('index.html', scope).href;
-async function remember(cache, key, response) {
-  if (response.ok && !response.redirected) {
-    try { await cache.put(key, response.clone()); } catch { /* Storage may be full. */ }
-  }
-  return response;
+// Each game has its own self-contained page. Cloudflare also serves extensionless URLs.
+const scope=self.registration.scope;
+const cacheName='hyrule-recipes-76081410ba62';
+const home=new URL('index.html',scope).href, tears=new URL('totk.html',scope).href;
+async function storeResponse(cache,key,r){
+  if(!r.ok||r.type==='opaque')return;
+  // A redirected response cannot be used to fulfill an offline navigation.
+  const saved=r.redirected?new Response(r.clone().body,{status:r.status,headers:r.headers}):r.clone();
+  try{await cache.put(key,saved)}catch{}
 }
-self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(cacheName);
-    const response = await fetch(scope, {cache:'force-cache'});
-    await remember(cache, home, response);
-    await self.skipWaiting();
-  })());
-});
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
-self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET' || !req.url.startsWith(scope)) return;
-  const path = req.url.slice(scope.length).split('?')[0];
-  if (req.mode === 'navigate' && (path === '' || path === 'index.html')) {
-    // Update the saved copy in the background if the network is slow.
-    const cached = caches.open(cacheName);
-    const fresh = fetch(req).then(async r => {
-      if (!r.ok) throw Error('Unavailable');
-      return remember(await cached, home, r);
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  const cache=await caches.open(cacheName);
+  await Promise.all([[home,scope],[tears,tears]].map(async ([key,url])=>{
+    const r=await fetch(url,{cache:'reload'});
+    if(!r.ok)throw Error('Page not available');
+    await storeResponse(cache,key,r);
+  }));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  for(const key of await caches.keys()){
+    if(/^hyrule-recipes-(v1|[a-f0-9]{12})$/.test(key)&&key!==cacheName)await caches.delete(key);
+  }
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',e=>{
+  const req=e.request;
+  if(req.method!=='GET'||!req.url.startsWith(scope))return;
+  const path=req.url.slice(scope.length).split('?')[0];
+  const key=path===''||path==='index.html'?home:path==='totk'||path==='totk.html'?tears:null;
+  if(req.mode==='navigate'&&key){
+    const cache=caches.open(cacheName);
+    const fresh=fetch(req).then(async r=>{
+      if(!r.ok)throw Error('Unavailable');
+      await storeResponse(await cache,key,r);
+      return r;
     });
-    event.waitUntil(fresh.catch(() => {}));
-    event.respondWith((async () => {
-      const saved = await (await cached).match(home);
-      if (!saved) return fresh;
-      const timeout = new Promise(resolve => setTimeout(() => resolve(saved), 1200));
-      return Promise.race([fresh.catch(() => saved), timeout]);
+    e.waitUntil(fresh.catch(()=>{}));
+    e.respondWith((async()=>{
+      const saved=await (await cache).match(key);
+      if(!saved)return fresh;
+      return Promise.race([fresh.catch(()=>saved),new Promise(resolve=>setTimeout(()=>resolve(saved),1200))]);
     })());
-  } else if (path.startsWith('images/') && path.endsWith('.webp')) {
-    event.respondWith((async () => {
-      const cache = await caches.open(cacheName);
-      return (await cache.match(req)) || remember(cache, req, await fetch(req));
+  }else if(/^images\/[A-Za-z0-9_]+\.[a-f0-9]{12}\.webp$/.test(path)){
+    e.respondWith((async()=>{
+      const cache=await caches.open(cacheName),saved=await cache.match(req);
+      if(saved)return saved;
+      const r=await fetch(req);
+      await storeResponse(cache,req,r);
+      return r;
     })());
   }
 });

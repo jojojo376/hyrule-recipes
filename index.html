@@ -1057,7 +1057,7 @@ function notify(s){$('toast').textContent=s;$('toast').className='show';clearTim
 function save(){try{localStorage.setItem('manual-3-'+game,JSON.stringify(state));return true}catch{notify('未写入本地存储，请检查浏览器空间');return false}}
 function pieces(id){return sets[id]||[pool[id]]}
 function name(id){return db.groups[id]||pool[id]?.n||''}
-const pic=(a,color=0)=>'<img alt="'+esc(name(a)||db.mat[a])+'" src="art/'+game+a+(color?'_'+color:'')+'.webp">';
+const pic=(a,color=0)=>'<img '+(page==='gear'||page==='map'?'loading="lazy" decoding="async" ':'')+'alt="'+esc(name(a)||db.mat[a])+'" src="art/'+game+a+(color?'_'+color:'')+'.webp">';
 const isFav=a=>state.fav.includes(a),owned=a=>pieces(a).every(v=>state.have.includes(v.id));
 function star(a){return btn('star',icon('fav',19,isFav(a)),a,'star '+(isFav(a)?'gold':''),(isFav(a)?'取消收藏':'收藏')+name(a))}
 function go(p,g=game){dialog.close();let hash='#'+g+'/'+p;if(location.hash===hash)route();else location.hash=hash}
@@ -1176,7 +1176,7 @@ async function gearQuery(op,params,callback,fail){
  jobs.set(op,job);
  const timeout=setTimeout(()=>job.abort(),15000);
  try{
-  const res=await fetch((location.origin==='https://jojojo376.github.io'?'https://hyrule-recipes.pages.dev':'')+'/api/gear',{method:'POST',signal:job.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({game,op,...params})});
+  const res=await fetch((location.origin==='https://jojojo376.github.io'?'https://hyrule-recipes.pages.dev':'')+'/api/gear',{method:'POST',priority:'high',signal:job.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({game,op,...params})});
   if(!res.ok)throw Error('无法计算强化材料');
   const data=await res.json();
   if(jobs.get(op)===job)callback(data);

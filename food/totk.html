@@ -110,6 +110,65 @@ footer.with-support>span{margin-right:auto}
 .support-retry{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;min-height:44px;color:#6c7e74;font-size:14px}
 #support-box .support-tip{font-size:12px;line-height:1.65;color:#627369;margin:0}
 @media(max-width:650px){footer.with-support{justify-content:space-between;gap:4px 10px}footer.with-support>span{flex-basis:100%}footer.with-support .support-link{font-size:12px}}
+/* Community actions remain in the illustration area, outside the search controls. */
+.handbook-actions,.wall-link,.wall-send{display:flex;align-items:center;justify-content:center;gap:7px}
+.handbook-actions{gap:9px;flex-shrink:0}
+.handbook-actions button,.wall-send{min-height:39px;font-weight:650;font-size:14px;line-height:1.35;padding:8px 16px;border-radius:24px;box-shadow:0 2px 5px #203e3510}
+.wall-link,.wall-send{background:#fffef6;color:#205546;border:1px solid #c5d8c4}
+.wall-link:hover,.wall-send:hover{background:#f3f9ef;color:#0d654f}
+.handbook-actions .support-link,#handbook-index .support-link{background:#a23d32;color:#fff9e7;border:1px solid #92362a;min-height:39px;margin:0;width:auto;border-radius:24px}
+.handbook-actions .support-link svg{fill:#ffdbaf;color:#ffdbaf}
+.handbook-actions .support-link:hover,#handbook-index .support-link:hover{background:#862f27}
+#handbook-index .handbook-actions{margin:9px 0 1px}
+#handbook-index .handbook-actions button{flex:1}
+#intro,.hero .wrap{position:relative}
+#intro .handbook-actions,.hero .handbook-actions{position:absolute;z-index:2;right:0;bottom:16px}
+.wall-send{margin:16px 0 0;width:100%;background:#e8f1e3;border-radius:12px}
+#wall-box{padding:0;border:1px solid #d7decd;background:#f6f6ec;color:#1d4237;width:min(548px,95vw);border-radius:22px;max-height:90vh;max-height:90dvh;overscroll-behavior:contain;overflow:auto;box-shadow:0 24px 80px #122a2650}
+#wall-box [hidden]{display:none}
+.wall-head,.wall-meta,.wall-compose,.wall-actions,#wall-tabs{display:flex;align-items:center;gap:9px}
+.wall-head{justify-content:space-between;position:sticky;top:0;padding:17px 22px;background:#143f36;color:#fffef6;z-index:1}
+#wall-box h2{font:bold 23px/1.35 "Songti SC",serif;letter-spacing:2px;margin:3px 0 0;color:inherit}
+#wall-game{color:#f5d696;font-size:12px}
+#wall-box .wall-head button{font-size:27px;width:40px;height:40px;color:#fff;background:#ffffff18;border-radius:50%}
+.wall-inner{padding:16px 20px 22px}
+#wall-box button{font-size:14px;min-height:38px;color:#176451}
+#wall-tabs{border-bottom:1px solid #d6dfd3;margin-bottom:14px;gap:18px}
+#wall-tabs button{font-weight:600;border-bottom:3px solid transparent;min-height:40px;color:#587368}
+#wall-tabs [aria-pressed=true]{border-color:#176451;color:#124238}
+#wall-box .wall-compose button,.wall-actions button,.wall-empty button{flex:1;background:#e5ecdf;border-radius:12px;font-weight:600;padding:8px}
+#wall-box .wall-compose button:last-child,#wall-box .wall-actions [type=submit]{color:#fff;background:#176451}
+#wall-box p{margin:5px 0;font-size:14px;line-height:1.65}
+#wall-form,.wall-card{padding:17px;border-radius:15px;border:1px solid #dae1d3;background:#fffef9;overflow-wrap:anywhere}
+#wall-form :is(input,textarea){display:block;font:inherit;font-size:15px;width:100%;margin:10px 0;border-radius:10px;border:1px solid #d1daca;padding:10px;background:white;color:#1a4034;resize:vertical}
+#wall-box #wall-form p,#wall-status,.wall-meta{font-size:13px;color:#5c756a}
+#wall-status:empty{display:none}
+#wall-status{padding:12px 0 0}
+.wall-actions{margin-top:12px}
+.wall-card{margin-top:13px;padding-top:10px}
+.wall-meta b{font-size:14px;color:#1d4939}
+.wall-meta span{font-size:12px}
+#wall-box .wall-meta button{margin-left:auto;font-size:12px;color:#61796e;flex-shrink:0}
+.wall-meal{border-radius:12px;background:#f7efdd;padding:14px 15px 6px;margin:4px 0 10px}
+.wall-meal strong{font-size:18px}
+.wall-meal b{font-size:14px;color:#855327}
+.wall-meal button{display:block;font-weight:650}
+.wall-empty{text-align:center;padding:36px 6px 28px;color:#5a7466}
+.wall-empty svg,.wall-empty b{display:block;margin:0 auto 10px}
+#wall-box [data-wall=more]{width:100%;margin-top:10px}
+@media(max-width:900px){
+ #intro .handbook-actions,.hero .handbook-actions{position:relative;right:auto;bottom:auto;margin-top:3px}
+ #hero #intro,.handbook #hero #intro,#hero.compact #intro,.hero .wrap{height:auto;padding:17px 0;gap:9px;min-height:149px}
+ .handbook-actions button,#handbook-index .support-link{font-size:13px;min-height:36px;padding:7px 13px}
+}
+@media(max-width:520px){.wall-inner{padding:10px 13px 16px}.wall-head{padding:12px 16px}#wall-box .wall-compose button{font-size:13px}#wall-form,.wall-card{padding:13px}}
+
+#wall-box .wall-meta a{margin-left:auto;flex-shrink:0}
+#wall-box a{color:#19624f;text-decoration:underline;text-underline-offset:3px}
+.wall-source{font-size:12px;color:#62756a;margin:18px 0 0;text-align:center;line-height:1.75}
+#wall-box .wall-actions [type=submit]{flex:1.8}
+#wall-box .wall-card .wall-note{white-space:pre-line}
+#wall-form:not([hidden])~#wall-list .wall-empty{display:none}
 </style></head>
 <body data-recipe class="totk"><header><div class="wrap top">
 <button class="brand" type="button"><svg width="39" height="39" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path fill="#f2cc84" d="M6 21q1 16 16 16t16-16zM3 17h38v3H3zM9 38l4-6 3 2-4 6zm26 0-4-6-3 2 4 6z"/><path stroke="#f2cc84" stroke-width="2.3" d="M14 14c-6-6 4-6 0-11M22 14c-6-6 4-6 0-13M30 14c-6-6 4-6 0-11"/><path stroke="#143f37" stroke-width="1.5" d="M12 24q2 7 10 8"/></svg>海拉鲁食谱</button>
@@ -154,6 +213,14 @@ const display={"isTotk":true,"mat":{"Animal_Insect_A":{"en":"Hot-Footed Frog","p
   const heart = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.7 12.8C-2.3 6.6 5.9-1 12 5.3 18-1 26.3 6.6 20.3 12.8Z"/></svg>';
   const supportButton = '<button type="button" class="support-link" aria-haspopup="dialog" aria-controls="support-box">'+heart+'为爱发电</button>';
   const supportEnabled = Boolean(supportBase);
+  const wallEnabled = true;
+  const wallButton='<button type="button" class="wall-link" aria-haspopup="dialog" aria-controls="wall-box">'+glyph('note',18)+'留言墙</button>';
+  const actions='<div class="handbook-actions">'+(wallEnabled?wallButton:'')+(supportEnabled?supportButton:'')+'</div>';
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.wall-link'))return;
+    close(popup?.contains(e.target));
+    window.TravellerWall.open(game);
+  });
   if(supportEnabled){
     const footer=document.querySelector('footer');
     footer.insertAdjacentHTML('beforeend',supportButton);
@@ -229,13 +296,17 @@ const display={"isTotk":true,"mat":{"Animal_Insect_A":{"en":"Hot-Footed Frog","p
       return '<div class="dir-block"><a class="dir-title" data-dest="'+id+'" href="'+url(game,id)+'">'+glyph(id,21)+title+glyph('arrow',15)+'</a><div class="dir-sub">'+links.map(link).join('')+'</div></div>';
     }
     popup.innerHTML='<a class="dir-home" href="'+url(game,'home')+'" data-dest="home" '+(active==='home'?'aria-current="page"':'')+'>'+glyph('home',21)+'手册首页<span>'+(game==='b'?'旷野之息':'王国之泪')+'</span></a>'+
-      group('mat','海拉鲁食谱',recipes)+group('gear','海拉鲁装备库',equipment)+(supportEnabled?supportButton:'');
+      group('mat','海拉鲁食谱',recipes)+group('gear','海拉鲁装备库',equipment)+actions;
     popup.hidden=false;
     trigger.setAttribute('aria-expanded','true');
     position();
   }
   function mount(g,key){
     game=g;active=key;remember(g);
+    const hero=document.querySelector(food?'.hero .wrap':'#intro');
+    queueMicrotask(()=>{
+      if(hero&&!hero.querySelector('.handbook-actions'))hero.insertAdjacentHTML('beforeend',actions);
+    });
     close();
     if(!popup){
       popup=document.createElement('div');
@@ -287,7 +358,193 @@ const display={"isTotk":true,"mat":{"Animal_Insect_A":{"en":"Hot-Footed Frog","p
   },{passive:true});
   window.addEventListener('pagehide',()=>close());
   window.addEventListener('pageshow',()=>{if(game)remember(game)});
-  window.Handbook={glyph,url,mount,preferred};
+  window.Handbook={glyph,url,mount,preferred,wallEnabled};
+})();
+
+</script><script>
+(()=>{
+ const useIssues=true;
+ const repo='https://github.com/jojojo376/hyrule-recipes/issues';
+ const gameName=g=>g==='t'?'王国之泪':'旷野之息';
+ const food=!!document.body.hasAttribute('data-recipe'),box=document.createElement('dialog');
+ box.id='wall-box';box.setAttribute('aria-labelledby','wall-title');
+ box.innerHTML=`<div class="wall-head"><div><small id="wall-game"></small><h2 id="wall-title">旅人留言墙</h2></div><button aria-label="关闭留言墙" data-wall="close">×</button></div>
+ <div class="wall-inner">
+ <div id="wall-tabs"><button data-filter="all">全部</button><button data-filter="recipe">配方分享</button><button data-filter="idea">建议反馈</button></div>
+ <div class="wall-compose"><button data-wall="write">＋ 写建议</button><button data-wall="cook">分享一锅料理 →</button></div>
+ <form id="wall-form" hidden><strong></strong><p id="wall-ingredients"></p>
+ <input name="nickname" maxlength="16" placeholder="昵称（可不填）" aria-label="昵称" autocomplete="off">
+ <textarea name="body" rows="3" maxlength="220" aria-label="留言内容"></textarea>
+ <p>留言公开显示，勿留联系方式。仅本浏览器可删除，防刷会使用当日网络地址的摘要。</p>
+ <div class="wall-actions"><button type="button" data-wall="cancel">取消</button><button type="submit">发布留言</button></div></form>
+ <div id="wall-status" role="status"></div><div id="wall-list"></div><button type="button" data-wall="more" hidden>加载更多</button>
+ </div>`;
+ document.body.append(box);
+ if(useIssues){
+  box.querySelector('input[name=nickname]').remove();
+  box.querySelector('form p:last-of-type').textContent='下一步将把草稿带到 GitHub，登录并确认提交后，账号名和内容将公开。请勿填写联系方式。';
+  box.querySelector('.wall-inner').insertAdjacentHTML('beforeend','<div class="wall-source">浏览无需登录，发布需 GitHub 账号。显示最近 100 条公开议题中的手册留言。<a target="_blank" rel="noopener noreferrer" href="'+repo+'">查看原帖 ↗</a></div>');
+ }
+ const find=s=>box.querySelector(s),form=find('form'),list=find('#wall-list'),more=find('[data-wall=more]'),status=find('#wall-status');
+ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ let game,kind,before,shared,busy=false,counter=0;
+ const draft=new Map(),keys=new Map();
+ function keyFor(id,token){
+  const k='handbook-wall-'+game+'-'+id;
+  if(token)keys.set(k,token);
+  try{
+   if(token)localStorage.setItem(k,token);
+   return keys.get(k)||localStorage.getItem(k);
+  }catch{return keys.get(k)}
+ }
+ async function call(payload){
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),payload.op==='feed'?10500:20000);
+  try{
+   const r=await fetch((location.origin==='https://jojojo376.github.io'?'https://hyrule-recipes.pages.dev':'')+'/api/wall',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game,...payload}),signal:abort.signal});
+   if(!r.ok)throw Error();
+   const data=await r.json();
+   if(data.error)throw Object.assign(new Error(data.error),{expected:true});
+   return data;
+  }catch(e){throw e.expected?e:Error('连接有点慢，请稍后重试。')}
+  finally{clearTimeout(timer)}
+ }
+ const signed=n=>n>0?'+'+n:String(n);
+ function card(r){
+  const v=r.recipe,own=!useIssues&&keyFor(r.id);
+  const price=v&&v.price!=null?'售价 '+v.price+' 卢比':'不可售';
+  const gain=v&&v.gain!=null?' · 增值 '+signed(v.gain)+(v.raw?'（'+signed(Math.round(100*v.gain/v.raw))+'%）':''):'';
+  const time=new Date(r.created).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+  const control=useIssues?'<a target="_blank" rel="noopener noreferrer" href="'+repo+'/'+Number(r.id)+'">原帖 ↗</a>':'<button data-wall="'+(own?'remove':'flag')+'" data-id="'+r.id+'">'+(own?'删除':'举报')+'</button>';
+  return '<article class="wall-card"><div class="wall-meta"><b>'+esc(r.nickname||'路过的旅人')+'</b><span>'+time+'</span>'+control+'</div>'+
+   (v?'<div class="wall-meal"><strong>'+esc(v.name)+'</strong><p>'+esc(v.ingredients)+'</p><p>'+esc(v.effect)+'</p><b>'+esc(price+gain)+'</b><button data-wall="try" data-pot="'+esc(v.ing.join(','))+'">放入锅里试算 →</button></div>':'')+
+   (r.body?'<p class="wall-note">'+esc(r.body)+'</p>':'')+'</article>';
+ }
+ // GitHub's anonymous quota is shared by Cloudflare's outbound addresses.
+ // If it is exhausted, read only public issues without the visitor's credentials.
+ async function loadRows(){
+  const params={op:'feed',kind,before},g=game;
+  try{return await call(params)}
+  catch(error){
+   if(!useIssues||g!==game)throw error;
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),11000);
+   try{
+    const res=await fetch('https://api.github.com/repos/jojojo376/hyrule-recipes/issues?state=open&sort=created&direction=desc&per_page=100',{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!res.ok)throw error;
+    const prefix='【旅人留言墙·'+gameName(g)+'·';
+    const items=(await res.json()).filter(i=>!i.pull_request&&!i.locked&&i.state==='open'&&i.user?.type==='User'&&
+     i.title.startsWith(prefix)&&(!params.before||i.number<params.before)&&
+     (params.kind==='all'||i.title.startsWith(prefix+(params.kind==='idea'?'建议':'配方')+'】')));
+    const rows=[];
+    for(let n=0;n<items.length&&rows.length<13;n+=6){
+     if(g!==game||params.kind!==kind)throw error;
+     const issues=items.slice(n,n+6).map(i=>({number:i.number,created_at:i.created_at,login:i.user.login,title:i.title.slice(0,25),body:(i.body||'').slice(0,520)}));
+     const data=await call({op:'format',issues});
+     rows.push(...data.rows);
+    }
+    return {rows:rows.slice(0,12),more:rows.length>12};
+   }catch{throw error}finally{clearTimeout(timer)}
+  }
+ }
+ async function feed(append=false){
+  const n=++counter;more.hidden=true;
+  if(!append){list.replaceChildren();before=0}
+  box.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===kind)));
+  if(form.hidden)status.textContent='正在翻阅留言…';
+  try{
+   const data=await loadRows();if(n!==counter)return;
+   if(form.hidden)status.textContent='';
+   if(!data.rows.length&&!append){
+    list.innerHTML='<div class="wall-empty">'+Handbook.glyph(kind==='idea'?'note':'mat',31)+'<b>'+(kind==='idea'?'还没有建议':'还没有人分享')+'</b><p>'+(kind==='idea'?'哪里不好用？写下来告诉我吧。':'你最常做哪一锅？去试算，连同用量一起分享。')+'</p></div>';
+   }else{
+    list.insertAdjacentHTML('beforeend',data.rows.map(card).join(''));
+    before=data.rows.at(-1)?.id||0;more.hidden=!data.more;
+   }
+  }catch(e){if(n===counter)list.insertAdjacentHTML('beforeend','<div class="wall-empty"><p>'+esc(e.message)+'</p><button data-wall="retry">重新加载</button></div>');if(form.hidden&&n===counter)status.textContent=''}
+ }
+ function compose(v){
+  shared=v;
+  form.hidden=false;find('.wall-compose').hidden=true;status.textContent='';
+  find('form strong').textContent=v?'分享这锅 · '+v.name:'有什么建议？';
+  find('#wall-ingredients').textContent=v?.ingredients||'';
+  form.elements.body.placeholder=v?'怎么用最划算？写点心得吧（选填）':'比如希望加什么筛选，或哪个地点需要更正…';
+  form.elements.body.required=!v;
+  form.elements.body.value=draft.get(game+':'+(v?v.ing.join(','):'idea'))||'';
+  find('[type=submit]').textContent=useIssues?'前往 GitHub 确认 ↗':v?'分享配方':'发布建议';
+  box.scrollTop=0;
+ }
+ function cancel(){
+  if(!form.hidden)draft.set(game+':'+(shared?shared.ing.join(','):'idea'),form.elements.body.value);
+  shared=null;form.hidden=true;find('.wall-compose').hidden=false;status.textContent='';
+ }
+ function open(g,v){
+  if(busy)return;
+  cancel();game=g;kind=v?'recipe':'all';
+  find('#wall-game').textContent=g==='t'?'王国之泪':'旷野之息';
+  if(v)compose(v);
+  box.showModal();box.scrollTop=0;feed();
+ }
+ function openMixer(ing=[]){
+  box.close();
+  if(food){window.dispatchEvent(new CustomEvent('wall-mix',{detail:ing}));return}
+  location.href=Handbook.url(game,'mix')+(ing.length?'?ing='+encodeURIComponent(ing.join(',')):'');
+ }
+ box.onclick=async e=>{
+  if(busy)return;
+  const b=e.target.closest('button');
+  if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}
+  if(!b)return;
+  const {wall,filter,id}=b.dataset;
+  if(filter){cancel();kind=filter;feed();return}
+  if(wall==='close')box.close();
+  if(wall==='write')compose(null);
+  if(wall==='cancel')cancel();
+  if(wall==='cook')openMixer();
+  if(wall==='try')openMixer(b.dataset.pot.split(','));
+  if(wall==='more')feed(true);
+  if(wall==='retry')feed();
+  if(wall==='remove'||wall==='flag'){
+   if(!confirm(wall==='flag'?'举报这条留言？':'确定删除自己的这条留言吗？'))return;
+   busy=true;
+   try{
+    await call({op:wall,id:Number(id),token:wall==='remove'?keyFor(id):undefined});
+    if(wall==='remove'){b.closest('article').remove();if(!list.querySelector('article'))feed()}
+    else{b.textContent='已举报';b.disabled=true}
+   }catch(err){b.textContent='请重试';b.title=err.message;status.textContent=err.message}
+   finally{busy=false}
+  }
+ };
+ function issueDraft(){
+  const note=form.elements.body.value.trim();
+  if(!shared&&note.length<2){status.textContent='请写下具体建议。';return}
+  if(/https?:|www\.|\.com\b|[a-z0-9-]+\.(cn|net|xyz|top|org)\b|@|二维码|加微信|联系方式|\d{7,}|[<>]/i.test(note.normalize('NFKC').replace(/\s/g,''))){
+   status.textContent='请不要填写链接、广告或联系方式。';return;
+  }
+  const title='【旅人留言墙·'+gameName(game)+'·'+(shared?'配方':'建议')+'】'+(shared?shared.name: Array.from(note).slice(0,32).join('').replace(/\s+/g,' '));
+  const meta=shared?'<!-- hyrule-pot:'+shared.ing.join(',')+' -->\n\n'+shared.name+'　'+shared.ingredients:'<!-- hyrule-idea -->';
+  const body=(note||'推荐这锅料理。')+'\n\n'+meta;
+  const href=repo+'/new?'+new URLSearchParams({title,body});
+  const a=document.createElement('a');
+  a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='重新打开 GitHub ↗';
+  status.replaceChildren('请在 GitHub 确认提交，稍后重新打开留言墙查看。 ',a);
+  a.click();
+ }
+ form.onsubmit=async e=>{
+  e.preventDefault();if(busy)return;
+  if(useIssues){issueDraft();return}
+  busy=true;counter++;const submit=find('[type=submit]');submit.disabled=true;status.textContent='正在发布…';
+  const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+  try{
+   const type=shared?'recipe':'idea';
+   const r=await call({op:'add',kind:type,ing:shared?.ing,body:form.elements.body.value,nickname:form.elements.nickname.value,token});
+   keyFor(r.id,token);form.elements.body.value='';cancel();kind=type;await feed();
+   if(list.querySelector('article'))status.textContent='已发布，谢谢分享！';
+  }catch(err){status.textContent=err.message}
+  finally{busy=false;submit.disabled=false}
+ };
+ box.addEventListener('close',()=>{counter++;cancel()});
+ box.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+ addEventListener('hashchange',()=>box.close());
+ window.TravellerWall={open};
 })();
 
 </script><script>
@@ -489,7 +746,7 @@ function mixPanel(){
   '<section class="panel related"><div class="between"><h3>实用配方</h3><small>点击直接试算</small></div><div class="actions">'+display.presets.map((v,i)=>b('preset',v,'secondary',i)).join('')+'</div></section>';
 
   if(x)request('main',{op:'mix',ing:pot},data=>{
-    $('cooked').innerHTML='<section class="panel result cookedResult">'+resultBody(data)+'</section>';
+    $('cooked').innerHTML='<section class="panel result cookedResult">'+resultBody(data)+(Handbook.wallEnabled&&!data.row.fail?b('shareMeal',Handbook.glyph('note',17)+'分享这锅到留言墙','wall-send'):'')+'</section>';
   },()=>$('cooked').innerHTML=failed());
 }
 function catalog(){
@@ -588,6 +845,7 @@ document.addEventListener('click',e=>{
  const {nav,action,k}=button.dataset;
  if(nav){navigate(nav);return}
  switch(action){
+ case 'shareMeal':if(pot.length)TravellerWall.open(isTotk?'t':'b',{name:$('cooked').querySelector('h2').textContent,ing:pot.slice(),ingredients:recipeText(pot)});break;
  case 'choose':if(page==='mix')changePot(k);else choose(k);break;
  case 'material':choose(k);break;
  case 'goMat':navigate('mat');break;
@@ -641,9 +899,23 @@ document.addEventListener('change',e=>{
 });
 $('modal').addEventListener('click',e=>{if(e.target===$('modal')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
 $('modal').addEventListener('close',()=>cancel('detail'));
+function validPot(a){return Array.isArray(a)&&a.length>0&&a.length<=5&&a.every(k=>typeof k==='string'&&Object.hasOwn(mat,k))}
+function readShared(){
+ if(!location.hash.startsWith('#mix?'))return false;
+ const a=(new URLSearchParams(location.hash.slice(5)).get('ing')||'').split(',');
+ if(!validPot(a))return false;
+ history.replaceState(null,'','#mix');page='mix';pot=a;
+ return true;
+}
+window.addEventListener('wall-mix',e=>{
+ if(validPot(e.detail))startMix(e.detail);else navigate('mix');
+ if(pot.length)$('content')?.scrollIntoView({block:'start'});
+});
+const fromWall=readShared();
 render();
-
+if(fromWall)$('content')?.scrollIntoView({block:'start'});
 window.addEventListener('hashchange',()=>{
+  if(readShared()){render();return}
   const dest=location.hash.slice(1);
   const next=Object.hasOwn(modes,dest)?dest:'mat';
   if(next!==page){

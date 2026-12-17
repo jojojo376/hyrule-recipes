@@ -252,6 +252,27 @@ footer.with-support>span{margin-right:auto}
 #wall-box .wall-actions [type=submit]{flex:1.8}
 #wall-box .wall-card .wall-note{white-space:pre-line}
 #wall-form:not([hidden])~#wall-list .wall-empty{display:none}
+#wall-box .wall-inner.wall-auth-open>:not(#wall-auth){display:none}
+#wall-profile,#wall-profile>div{display:flex;align-items:center;gap:12px}
+#wall-profile{justify-content:space-between;gap:6px;background:#e9efe3;color:#42634f;padding:5px 12px;border-radius:12px;margin-bottom:10px;font-size:13px}
+#wall-profile strong{overflow-wrap:anywhere;font-size:15px;color:#154839}
+#wall-profile span,.wall-mark{font-size:11px;white-space:nowrap;padding:2px 6px;color:#667b72;background:#f2f3ed;border-radius:5px}
+#wall-profile span,.wall-mark.registered{color:#236448;background:#d8ebd7}
+#wall-profile button{font-size:13px;white-space:nowrap}
+#wall-profile [data-wall=register]{background:#176451;color:#fff;min-height:33px;padding:5px 11px;border-radius:9px}
+#wall-auth{padding:6px 0 0}
+#wall-auth h3{font:700 20px/1.4 "Songti SC",serif;margin:0 0 8px}
+#wall-auth label{display:block;font-size:14px;font-weight:600;margin:14px 0 3px}
+#wall-auth input:not([type=checkbox]){width:100%;display:block;box-sizing:border-box;height:44px;font-size:15px;margin:6px 0;border:1px solid #cedbcc;background:white;border-radius:10px;color:#133e36;padding:0 10px}
+#wall-auth input[name=code]{font:14px monospace}
+#wall-auth input[name=code][readonly]{font-size:clamp(10px,3.25vw,14px);background:#fff9e9}
+#wall-auth #wall-auth-save{font-weight:400;display:flex;align-items:center;gap:6px;line-height:1.45}
+#wall-auth input[type=checkbox]{width:18px;height:18px;accent-color:#176451;flex-shrink:0}
+#wall-auth #wall-auth-tip{color:#526b5f;font-size:14px;line-height:1.65}
+#wall-auth-msg{color:#935132;font-size:13px}
+#wall-box .wall-meta{flex-wrap:wrap;gap:6px}
+#wall-profile+form[hidden]{display:none}
+#wall-box #wall-form input[hidden],#wall-box #wall-auth [hidden],#wall-box #wall-profile[hidden]{display:none}
 </style><style>.gear-mark{color:#f4ce83;display:inline-flex}
 .handbook .bar nav a{color:#f0f4e9;text-decoration:none;display:flex;align-items:center;gap:8px;font-size:16px}
 .handbook .bar nav a:hover{color:var(--gold)}
@@ -772,32 +793,117 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
 
 </script><script>
 (()=>{
- const useIssues=true;
+ const useIssues=false;
  const repo='https://github.com/jojojo376/hyrule-recipes/issues';
  const gameName=g=>g==='t'?'王国之泪':'旷野之息';
  const food=!!document.body.hasAttribute('data-recipe'),box=document.createElement('dialog');
  box.id='wall-box';box.setAttribute('aria-labelledby','wall-title');
  box.innerHTML=`<div class="wall-head"><div><small id="wall-game"></small><h2 id="wall-title">旅人留言墙</h2></div><button aria-label="关闭留言墙" data-wall="close">×</button></div>
  <div class="wall-inner">
+ <div id="wall-profile" hidden></div>
+ <form id="wall-auth" hidden autocomplete="off">
+ <h3 id="wall-auth-title"></h3>
+ <p id="wall-auth-tip"></p>
+ <label>昵称<input name="nickname" placeholder="2～12 个汉字、英文字母、数字或下划线" autocomplete="username" required maxlength="12" autocapitalize="off"></label>
+ <label>私人登录码<input name="code" type="password" placeholder="粘贴私人登录码" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="60" required></label>
+ <button type="button" data-wall="copyCode">复制登录码</button>
+ <label id="wall-auth-save"><input name="saved" type="checkbox">我已保存登录码，不会发给别人</label>
+ <div id="wall-auth-msg" role="status"></div>
+ <div class="wall-actions"><button type="button" data-wall="back">返回</button><button type="submit" id="wall-auth-submit">确认</button></div></form>
  <div id="wall-tabs"><button data-filter="all">全部</button><button data-filter="recipe">配方分享</button><button data-filter="idea">建议反馈</button></div>
  <div class="wall-compose"><button data-wall="write">＋ 写建议</button><button data-wall="cook">分享一锅料理 →</button></div>
  <form id="wall-form" hidden><strong></strong><p id="wall-ingredients"></p>
- <input name="nickname" maxlength="16" placeholder="昵称（可不填）" aria-label="昵称" autocomplete="off">
+ <input name="nickname" maxlength="12" placeholder="临时昵称（选填）" aria-label="昵称" autocomplete="off">
  <textarea name="body" rows="3" maxlength="220" aria-label="留言内容"></textarea>
- <p>留言公开显示，勿留联系方式。仅本浏览器可删除，防刷会使用当日网络地址的摘要。</p>
+ <p id="wall-notice">留言公开显示，勿留联系方式。仅本浏览器可删除，防刷会使用当日网络地址的摘要。</p>
  <div class="wall-actions"><button type="button" data-wall="cancel">取消</button><button type="submit">发布留言</button></div></form>
  <div id="wall-status" role="status"></div><div id="wall-list"></div><button type="button" data-wall="more" hidden>加载更多</button>
  </div>`;
  document.body.append(box);
  if(useIssues){
-  box.querySelector('input[name=nickname]').remove();
-  box.querySelector('form p:last-of-type').textContent='下一步将把草稿带到 GitHub，登录并确认提交后，账号名和内容将公开。请勿填写联系方式。';
+  box.querySelector('#wall-form input[name=nickname]').remove();
+  box.querySelector('#wall-notice').textContent='下一步将把草稿带到 GitHub，登录并确认提交后，账号名和内容将公开。请勿填写联系方式。';
   box.querySelector('.wall-inner').insertAdjacentHTML('beforeend','<div class="wall-source">浏览无需登录，发布需 GitHub 账号。显示最近 100 条公开议题中的手册留言。<a target="_blank" rel="noopener noreferrer" href="'+repo+'">查看原帖 ↗</a></div>');
  }
- const find=s=>box.querySelector(s),form=find('form'),list=find('#wall-list'),more=find('[data-wall=more]'),status=find('#wall-status');
+ const find=s=>box.querySelector(s),form=find('#wall-form'),list=find('#wall-list'),more=find('[data-wall=more]'),status=find('#wall-status');
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  let game,kind,before,shared,busy=false,counter=0;
  const draft=new Map(),keys=new Map();
+ const sessionKey='handbook.wall.member.v1';
+ const profile=find('#wall-profile'),auth=find('#wall-auth'),authMsg=find('#wall-auth-msg');
+ let user=null;
+ function random(bytes){
+  return Array.from(crypto.getRandomValues(new Uint8Array(bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+ }
+ function restore(){
+  if(useIssues)return;
+  try{
+   const data=JSON.parse(localStorage.getItem(sessionKey));
+   user=data&&data.expires>Date.now()&&/^[a-f0-9]{64}$/.test(data.session)?data:null;
+   if(data&&!user)localStorage.removeItem(sessionKey);
+  }catch{}
+  paintUser();
+ }
+ function remember(u){
+  user=u;
+  try{if(u)localStorage.setItem(sessionKey,JSON.stringify(u));else localStorage.removeItem(sessionKey)}catch{}
+  paintUser();
+ }
+ function paintUser(){
+  if(useIssues)return;
+  profile.hidden=false;
+  profile.innerHTML=user?
+   '<div><strong>'+esc(user.name)+'</strong><span>已注册</span></div><button data-wall="logout">退出登录</button>':
+   '<div>游客也能留言</div><div><button data-wall="login">登录</button><button data-wall="register">注册昵称</button></div>';
+  form.elements.nickname.hidden=!!user;
+  find('#wall-notice').textContent='内容公开，请勿留联系方式。'+(user?'用此账号可跨设备删除。':'游客只能在此浏览器、此网址删除，清除网站数据后无法删除。')+'防刷使用网络地址的当日摘要。';
+ }
+ function showAccount(mode){
+  auth.dataset.mode=mode;auth.hidden=!mode;
+  authMsg.textContent='';auth.reset();
+  find('.wall-inner').classList.toggle('wall-auth-open',!!mode);
+  if(!mode)return;
+  const reg=mode==='register';
+  find('#wall-auth-title').textContent=reg?'注册专属昵称':'登录旅人账号';
+  find('#wall-auth-tip').textContent=reg?'两款游戏共用昵称。请先保存下方私人登录码，换设备或换网址时用它登录。丢失后无法找回。':'输入注册时的昵称和私人登录码。本浏览器会保留登录状态 30 天。';
+  auth.elements.code.readOnly=reg;
+  auth.elements.code.type=reg?'text':'password';
+  auth.elements.code.value=reg?random(16):'';
+  auth.elements.nickname.value=reg?form.elements.nickname.value:'';
+  find('[data-wall=copyCode]').hidden=!reg;
+  find('#wall-auth-save').hidden=!reg;
+  auth.elements.saved.required=reg;
+  find('#wall-auth-submit').textContent=reg?'注册并登录':'登录';
+  box.scrollTop=0;
+ }
+ async function accountAction(wall){
+  if(wall==='register'||wall==='login'){showAccount(wall);return}
+  if(wall==='back'){showAccount('');return}
+  if(wall==='copyCode'){
+   try{await navigator.clipboard.writeText(auth.elements.code.value);authMsg.textContent='已复制，请保存在私人位置，不要分享。'}
+   catch{auth.elements.code.select();authMsg.textContent='请长按选中的登录码复制。'}
+   return;
+  }
+  if(wall==='logout'){
+   busy=true;
+   try{await call({op:'logout',session:user.session});remember(null);await feed()}
+   catch{remember(null);await feed();status.textContent='已清除本机登录，服务器暂时无法确认退出。'}
+   finally{busy=false}
+  }
+ }
+ auth.onsubmit=async e=>{
+  e.preventDefault();if(busy)return;
+  const code=auth.elements.code.value.toLowerCase().replace(/[\s-]/g,'');
+  if(!/^[a-f0-9]{32}$/.test(code)){authMsg.textContent='请填入完整的私人登录码。';return}
+  const nickname=auth.elements.nickname.value.trim();
+  if(!nickname){authMsg.textContent='请输入昵称。';return}
+  busy=true;counter++;find('#wall-auth-submit').disabled=true;authMsg.textContent='正在确认…';
+  try{
+   const u=await call({op:auth.dataset.mode,nickname,code});
+   remember(u);showAccount('');await feed();status.textContent='已登录 · '+u.name;
+  }catch(err){authMsg.textContent=err.message}
+  finally{busy=false;find('#wall-auth-submit').disabled=false}
+ };
  function keyFor(id,token){
   const k='handbook-wall-'+game+'-'+id;
   if(token)keys.set(k,token);
@@ -810,8 +916,10 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),payload.op==='feed'?10500:20000);
   try{
    const r=await fetch((location.origin==='https://jojojo376.github.io'?'https://hyrule-recipes.pages.dev':'')+'/api/wall',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game,...payload}),signal:abort.signal});
+   if(r.status===400)throw Object.assign(new Error('请检查输入内容和长度。'),{expected:true});
    if(!r.ok)throw Error();
    const data=await r.json();
+   if(data.expired&&payload.session===user?.session)remember(null);
    if(data.error)throw Object.assign(new Error(data.error),{expected:true});
    return data;
   }catch(e){throw e.expected?e:Error('连接有点慢，请稍后重试。')}
@@ -819,19 +927,19 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
  }
  const signed=n=>n>0?'+'+n:String(n);
  function card(r){
-  const v=r.recipe,own=!useIssues&&keyFor(r.id);
+  const v=r.recipe,own=!useIssues&&(r.registered?r.mine:keyFor(r.id));
   const price=v&&v.price!=null?'售价 '+v.price+' 卢比':'不可售';
   const gain=v&&v.gain!=null?' · 增值 '+signed(v.gain)+(v.raw?'（'+signed(Math.round(100*v.gain/v.raw))+'%）':''):'';
   const time=new Date(r.created).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
   const control=useIssues?'<a target="_blank" rel="noopener noreferrer" href="'+repo+'/'+Number(r.id)+'">原帖 ↗</a>':'<button data-wall="'+(own?'remove':'flag')+'" data-id="'+r.id+'">'+(own?'删除':'举报')+'</button>';
-  return '<article class="wall-card"><div class="wall-meta"><b>'+esc(r.nickname||'路过的旅人')+'</b><span>'+time+'</span>'+control+'</div>'+
+  return '<article class="wall-card"><div class="wall-meta"><b>'+esc(r.nickname||'路过的旅人')+'</b>'+(useIssues?'':'<small class="wall-mark '+(r.registered?'registered':'')+'">'+(r.registered?'已注册':'游客')+'</small>')+'<span>'+time+'</span>'+control+'</div>'+
    (v?'<div class="wall-meal"><strong>'+esc(v.name)+'</strong><p>'+esc(v.ingredients)+'</p><p>'+esc(v.effect)+'</p><b>'+esc(price+gain)+'</b><button data-wall="try" data-pot="'+esc(v.ing.join(','))+'">放入锅里试算 →</button></div>':'')+
    (r.body?'<p class="wall-note">'+esc(r.body)+'</p>':'')+'</article>';
  }
  // GitHub's anonymous quota is shared by Cloudflare's outbound addresses.
  // If it is exhausted, read only public issues without the visitor's credentials.
  async function loadRows(){
-  const params={op:'feed',kind,before},g=game;
+  const params={op:'feed',kind,before,session:user?.session},g=game;
   try{return await call(params)}
   catch(error){
    if(!useIssues||g!==game)throw error;
@@ -861,6 +969,7 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
   if(form.hidden)status.textContent='正在翻阅留言…';
   try{
    const data=await loadRows();if(n!==counter)return;
+   if(user&&!data.member)remember(null);
    if(form.hidden)status.textContent='';
    if(!data.rows.length&&!append){
     list.innerHTML='<div class="wall-empty">'+Handbook.glyph(kind==='idea'?'note':'mat',31)+'<b>'+(kind==='idea'?'还没有建议':'还没有人分享')+'</b><p>'+(kind==='idea'?'哪里不好用？写下来告诉我吧。':'你最常做哪一锅？去试算，连同用量一起分享。')+'</p></div>';
@@ -873,12 +982,12 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
  function compose(v){
   shared=v;
   form.hidden=false;find('.wall-compose').hidden=true;status.textContent='';
-  find('form strong').textContent=v?'分享这锅 · '+v.name:'有什么建议？';
+  form.querySelector('strong').textContent=v?'分享这锅 · '+v.name:'有什么建议？';
   find('#wall-ingredients').textContent=v?.ingredients||'';
   form.elements.body.placeholder=v?'怎么用最划算？写点心得吧（选填）':'比如希望加什么筛选，或哪个地点需要更正…';
   form.elements.body.required=!v;
   form.elements.body.value=draft.get(game+':'+(v?v.ing.join(','):'idea'))||'';
-  find('[type=submit]').textContent=useIssues?'前往 GitHub 确认 ↗':v?'分享配方':'发布建议';
+  form.querySelector('[type=submit]').textContent=useIssues?'前往 GitHub 确认 ↗':v?'分享配方':'发布建议';
   box.scrollTop=0;
  }
  function cancel(){
@@ -887,7 +996,7 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
  }
  function open(g,v){
   if(busy)return;
-  cancel();game=g;kind=v?'recipe':'all';
+  cancel();restore();game=g;kind=v?'recipe':'all';
   find('#wall-game').textContent=g==='t'?'王国之泪':'旷野之息';
   if(v)compose(v);
   box.showModal();box.scrollTop=0;feed();
@@ -903,6 +1012,7 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
   if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}
   if(!b)return;
   const {wall,filter,id}=b.dataset;
+  if(['register','login','back','copyCode','logout'].includes(wall)){await accountAction(wall);return}
   if(filter){cancel();kind=filter;feed();return}
   if(wall==='close')box.close();
   if(wall==='write')compose(null);
@@ -915,7 +1025,8 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
    if(!confirm(wall==='flag'?'举报这条留言？':'确定删除自己的这条留言吗？'))return;
    busy=true;
    try{
-    await call({op:wall,id:Number(id),token:wall==='remove'?keyFor(id):undefined});
+    const token=wall==='remove'&&!b.closest('article').querySelector('.registered')?keyFor(id):undefined;
+    await call({op:wall,id:Number(id),token,session:token?undefined:user?.session});
     if(wall==='remove'){b.closest('article').remove();if(!list.querySelector('article'))feed()}
     else{b.textContent='已举报';b.disabled=true}
    }catch(err){b.textContent='请重试';b.title=err.message;status.textContent=err.message}
@@ -940,17 +1051,17 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
  form.onsubmit=async e=>{
   e.preventDefault();if(busy)return;
   if(useIssues){issueDraft();return}
-  busy=true;counter++;const submit=find('[type=submit]');submit.disabled=true;status.textContent='正在发布…';
-  const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+  busy=true;counter++;const submit=form.querySelector('[type=submit]');submit.disabled=true;status.textContent='正在发布…';
+  const token=user?undefined:random(32);
   try{
    const type=shared?'recipe':'idea';
-   const r=await call({op:'add',kind:type,ing:shared?.ing,body:form.elements.body.value,nickname:form.elements.nickname.value,token});
-   keyFor(r.id,token);form.elements.body.value='';cancel();kind=type;await feed();
+   const r=await call({op:'add',kind:type,ing:shared?.ing,body:form.elements.body.value,nickname:user?'':form.elements.nickname.value,token,session:user?.session});
+   if(token)keyFor(r.id,token);form.elements.body.value='';cancel();kind=type;await feed();
    if(list.querySelector('article'))status.textContent='已发布，谢谢分享！';
   }catch(err){status.textContent=err.message}
   finally{busy=false;submit.disabled=false}
  };
- box.addEventListener('close',()=>{counter++;cancel()});
+ box.addEventListener('close',()=>{counter++;showAccount('');cancel()});
  box.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
  addEventListener('hashchange',()=>box.close());
  window.TravellerWall={open};

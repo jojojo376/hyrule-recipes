@@ -170,6 +170,29 @@ body{font-size:14px}.wrap{width:93%}main.wrap{margin:18px auto 30px}.side span{d
 @media(max-width:600px){#handbook-index .dir-sub a{min-height:42px}#handbook-index .dir-title{font-size:16px}.brand .dir-down{margin-left:-6px}.brand .dir-down svg{width:16px}}
 @media(min-width:781px) and (max-width:855px){.top .right button:first-child span:not(.count){display:none}}
 @media(max-width:380px){.top .right button:first-child span:not(.count){display:none}.top .brand{gap:6px}.top .right{gap:9px}}
+footer.with-support{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:flex-end}
+footer.with-support>span{margin-right:auto}
+.support-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;min-height:36px;border-radius:24px;color:#885034;font-size:13px;font-weight:550;background:#f6eddf}
+.support-link:hover,.support-link:focus-visible{background:#f4dfc8;color:#813c24}
+.support-link svg,#support-box .support-top svg{color:#b65541;fill:#f5c4aa}
+#handbook-index .support-link{width:100%;margin-top:8px;border-radius:9px;font-size:14px;min-height:42px}
+#support-box{width:min(382px,92vw);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:28px 18px 22px;border-radius:22px;border:1px solid #ede5d2;background:#fffdf6;color:#22473b;text-align:center;box-shadow:0 24px 80px #122a2650}
+#support-box::backdrop{background:#0e2b26a8;backdrop-filter:blur(4px)}
+#support-box .support-close{position:absolute;right:9px;top:9px;width:40px;height:40px;font-size:25px;color:#577066;border-radius:50%}
+#support-box .support-close:hover{background:#edf2e8}
+#support-box .support-top{display:flex;justify-content:center;align-items:center;gap:9px;margin:0 20px 12px}
+#support-box .support-top svg{width:23px;height:23px}
+#support-box h2{font:bold 23px/1.4 "Songti SC",serif;letter-spacing:2px;margin:0}
+#support-copy{margin:0;font-size:14px;line-height:1.85;color:#416054}
+.support-methods{display:flex;max-width:252px;margin:16px auto 12px;padding:4px;background:#efefe6;border-radius:14px}
+.support-methods button{flex:1;min-height:37px;border-radius:11px;color:#52675c;font-size:14px;font-weight:600}
+.support-methods button[aria-pressed=true]{color:#fff;background:#15664d;box-shadow:0 2px 5px #15382919}
+.support-methods [data-pay=alipay][aria-pressed=true]{background:#1464c6}
+.support-code{width:min(252px,100%,43vh);width:min(252px,100%,43dvh);aspect-ratio:1;margin:0 auto 14px;border-radius:15px;padding:10px;background:white;border:1px solid #e3e6d8;display:grid;place-items:center}
+.support-code img{display:block;max-width:100%;width:auto;height:auto;max-height:43vh;max-height:43dvh;object-fit:contain;-webkit-touch-callout:default;user-select:auto}
+.support-retry{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;min-height:44px;color:#6c7e74;font-size:14px}
+#support-box .support-tip{font-size:12px;line-height:1.65;color:#627369;margin:0}
+@media(max-width:650px){footer.with-support{justify-content:space-between;gap:4px 10px}footer.with-support>span{flex-basis:100%}footer.with-support .support-link{font-size:12px}}
 </style><style>.gear-mark{color:#f4ce83;display:inline-flex}
 .handbook .bar nav a{color:#f0f4e9;text-decoration:none;display:flex;align-items:center;gap:8px;font-size:16px}
 .handbook .bar nav a:hover{color:var(--gold)}
@@ -535,6 +558,66 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
   function remember(g){try{localStorage.setItem('handbook-game',g)}catch{}}
   function preferred(){try{return localStorage.getItem('handbook-game')==='b'?'b':'t'}catch{return 't'}}
   let trigger, active, game, popup;
+  // Only static image URLs are shared between the two hosts.
+  const supportBase = 'https://hyrule-recipes.pages.dev/';
+  const heart = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.7 12.8C-2.3 6.6 5.9-1 12 5.3 18-1 26.3 6.6 20.3 12.8Z"/></svg>';
+  const supportButton = '<button type="button" class="support-link" aria-haspopup="dialog" aria-controls="support-box">'+heart+'为爱发电</button>';
+  const supportEnabled = Boolean(supportBase);
+  if(supportEnabled){
+    const footer=document.querySelector('footer');
+    footer.insertAdjacentHTML('beforeend',supportButton);
+    footer.classList.add('with-support');
+    const box=document.createElement('dialog');
+    box.id='support-box';
+    box.setAttribute('aria-labelledby','support-heading');
+    box.setAttribute('aria-describedby','support-copy');
+    box.innerHTML='<button type="button" class="support-close" aria-label="关闭" autofocus>×</button>'+
+      '<div class="support-top">'+heart+'<h2 id="support-heading">为爱发电</h2></div>'+
+      '<p id="support-copy">如果这本手册帮到了你，可以请我吃个苹果。<br>所有功能免费，赞助随意。</p>'+
+      '<div class="support-methods" role="group" aria-label="选择赞助方式">'+
+      '<button type="button" data-pay="wechat" aria-pressed="true">微信赞赏</button>'+
+      '<button type="button" data-pay="alipay" aria-pressed="false">支付宝</button></div>'+
+      '<div class="support-code" role="status"></div><p class="support-tip"></p>';
+    document.body.append(box);
+    const code=box.querySelector('.support-code'), tip=box.querySelector('.support-tip');
+    let chosen='wechat';
+    function loadCode(method=chosen){
+      if(method!=='wechat'&&method!=='alipay')return;
+      if(chosen===method&&code.querySelector('img'))return;
+      chosen=method;
+      box.querySelectorAll('[data-pay]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pay===chosen)));
+      const img=new Image(),wechat=chosen==='wechat';
+      img.alt=wechat?'微信赞赏码':'支付宝收款码';
+      img.referrerPolicy='no-referrer';
+      tip.textContent='正在加载…';
+      img.onload=()=>{
+        if(code.contains(img))tip.textContent='用'+(wechat?'微信':'支付宝')+'扫码或从相册识别，请先核对收款人。';
+      };
+      img.onerror=()=>{
+        if(!code.contains(img))return;
+        code.innerHTML='<button type="button" class="support-retry">重新加载</button>';
+        tip.textContent='图片暂时没加载出来，不影响查手册。';
+      };
+      code.replaceChildren(img);
+      img.src=supportBase+'support-'+chosen+'.png';
+    }
+    document.addEventListener('click',e=>{
+      if(!e.target.closest('.support-link'))return;
+      close(popup?.contains(e.target));
+      loadCode();
+      box.showModal();box.scrollTop=0;
+    });
+    box.addEventListener('click',e=>{
+      const option=e.target.closest('[data-pay]');
+      if(option)return loadCode(option.dataset.pay);
+      if(e.target.closest('.support-retry'))return loadCode();
+      const r=box.getBoundingClientRect();
+      if(e.target.closest('.support-close') || (e.target===box && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)))box.close();
+    });
+    function dismiss(){if(box.open)box.close()}
+    window.addEventListener('hashchange',dismiss);
+    window.addEventListener('pagehide',dismiss);
+  }
   function close(restore=false){
     if(!popup || popup.hidden)return;
     popup.hidden=true;
@@ -555,7 +638,7 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
       return '<div class="dir-block"><a class="dir-title" data-dest="'+id+'" href="'+url(game,id)+'">'+glyph(id,21)+title+glyph('arrow',15)+'</a><div class="dir-sub">'+links.map(link).join('')+'</div></div>';
     }
     popup.innerHTML='<a class="dir-home" href="'+url(game,'home')+'" data-dest="home" '+(active==='home'?'aria-current="page"':'')+'>'+glyph('home',21)+'手册首页<span>'+(game==='b'?'旷野之息':'王国之泪')+'</span></a>'+
-      group('mat','海拉鲁食谱',recipes)+group('gear','海拉鲁装备库',equipment);
+      group('mat','海拉鲁食谱',recipes)+group('gear','海拉鲁装备库',equipment)+(supportEnabled?supportButton:'');
     popup.hidden=false;
     trigger.setAttribute('aria-expanded','true');
     position();
@@ -595,7 +678,7 @@ const library={"b":{"items":{"Armor_001_Head":{"n":"海利亚兜帽","defense":[
     if(!popup||popup.hidden)return;
     if(e.key==='Escape'){e.preventDefault();close(true);return}
     if(!popup.contains(e.target))return;
-    const list=Array.from(popup.querySelectorAll('a')),i=list.indexOf(e.target);
+    const list=Array.from(popup.querySelectorAll('a,button')),i=list.indexOf(e.target);
     if(e.key==='Tab'&&e.shiftKey&&i===0){e.preventDefault();close(true)}
     else if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
       e.preventDefault();
